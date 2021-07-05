@@ -5,9 +5,13 @@ And by metadata, we mean in particular the QuickTime metadata format, widely use
 Here is the JUnit case for this task:
 
 `@Test
+
 public void isoContainerHandler_Meta() throws Exception {
+
     final File fx = new File("redacted.m4a");
+
     assertTrue("exists failed", fx.exists());
+
     final IsoContainerHandler tx = new IsoContainerHandler(false, true, null);
     ISOParser.parse(fx, new NullHandler(), tx);
     final IsoMediaContainer imc = tx.render();
