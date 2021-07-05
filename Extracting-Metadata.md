@@ -4,14 +4,11 @@ And by metadata, we mean in particular the QuickTime metadata format, widely use
 
 Here is the JUnit case for this task:
 
-`@Test
-
+``````
+@Test
 public void isoContainerHandler_Meta() throws Exception {
-
     final File fx = new File("redacted.m4a");
-
     assertTrue("exists failed", fx.exists());
-
     final IsoContainerHandler tx = new IsoContainerHandler(false, true, null);
     ISOParser.parse(fx, new NullHandler(), tx);
     final IsoMediaContainer imc = tx.render();
@@ -22,7 +19,8 @@ public void isoContainerHandler_Meta() throws Exception {
     assertNotNull("meta.hdlr failed", imc.meta.hdlr);
     assertTrue("meta.hdlr.type failed", "mdir".equals(imc.meta.hdlr.type));
     assertTrue("meta.size failed", imc.meta.map.size() > 0);
-}`
+}
+``````
 
 As you can see, not much involved! The only minor complication has to do with how the metadata is stored to begin with, because there may be multiple versions of the same value, that differ by language and/or format.
 
